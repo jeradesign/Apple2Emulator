@@ -103,7 +103,7 @@ public class Console extends Canvas implements Pokeable, Peekable
 	public boolean keyDown(Event e, int key)
 	{
 		keyQueue.addElement(new Integer(Character.toUpperCase((char) key)));
-		System.out.println("Keycode = 0x" + Integer.toHexString(key));
+//		System.out.println("Keycode = 0x" + Integer.toHexString(key));
 		return true;
 	}
 

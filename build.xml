@@ -1,0 +1,32 @@
+<project name="Apple2" default="run" basedir=".">
+	<property name="build.compiler" value="jikes" />
+	<property name="build.compiler.emacs" value="true" />
+
+	<target name="compile">
+		<mkdir dir="classes" />
+		<javac destdir="classes">
+			<src>
+				<pathelement location="src" />
+				<pathelement location="../JeraApp/src" />
+			</src>
+		</javac>
+	</target>
+
+	<target name="jar" depends="compile">
+		<jar jarfile="Apple2.jar">
+			<fileset dir="classes" />
+<!--			<fileset dir="rsrc"/>	-->
+		</jar>
+	</target>
+
+	<target name="run" depends="compile, jar">
+		<exec executable="java">
+			<arg value="-jar" />
+			<arg value="Apple2.jar" />
+		</exec>
+	</target>
+
+	<target name="clean">
+		<delete dir="classes"/>
+	</target>
+</project>

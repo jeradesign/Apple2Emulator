@@ -106,7 +106,8 @@ public class Console extends Canvas implements Pokeable, Peekable
 		if (!((addr >= text1Start && addr <= text1End) ||
 			(addr >= text2Start && addr <= text2End) ||
 			(addr >= hgr1Start && addr <= hgr1End) ||
-			(addr >= hgr2Start && addr <= hgr2End)))
+			(addr >= hgr2Start && addr <= hgr2End) ||
+		    (addr >= 0xc000 && addr <= 0xcfff)))
 			throw new BadAddressException("Bad screen address: 0x" + Integer.toHexString(addr));
 
 		if (false) {
@@ -115,6 +116,11 @@ public class Console extends Canvas implements Pokeable, Peekable
 			c = '\n';
 		System.out.print(""+c);
 		System.out.flush();
+		}
+
+		if (addr >= 0xc000 && addr <= 0xcfff) {
+			peek(addr);
+			return;
 		}
 
 		Image targetImage = null;
@@ -138,7 +144,7 @@ public class Console extends Canvas implements Pokeable, Peekable
 		}
 
 		int maskAddr = addr & 0x03ff;	// Mask off low 1k
-		
+
 		for (int i = 0; i < NUM_ROWS; i++) {
 			if (maskAddr >= rowBase[i] && maskAddr < rowBase[i] + NUM_COLS) {
 				int j = maskAddr - rowBase[i];

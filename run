@@ -1,0 +1,1 @@
+java -classpath classes com.jera.apple2.TestFrame output.bin FF59G

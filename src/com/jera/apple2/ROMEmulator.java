@@ -235,7 +235,7 @@ if (true) {
 		char c = (char) theRegs.aReg.getValue();
 		c &= 0x7f;
 
-		if (c=='\u000d')
+		if (c=='\r')
 		{
 			crout(theRAM, theRegs);
 			return;

@@ -69,7 +69,10 @@ public class Console extends Canvas implements Pokeable, Peekable
 	private boolean mixFlag = false;
 	private boolean page2Flag = false;
 	private boolean hiresFlag = false;
-	
+
+	private int pdl0 = 0;
+	private int btn0 = 0;
+
 	private int charWidth = 7;
 	private int charHeight = 8;
 	char [][] screenBuf = new char[NUM_ROWS][NUM_COLS];
@@ -286,7 +289,20 @@ public class Console extends Canvas implements Pokeable, Peekable
 
 	public boolean keyDown(Event e, int key)
 	{
-		keyQueue.addElement(new Integer(Character.toUpperCase((char) key)));
+		if (!graphicsFlag) {
+			keyQueue.addElement(new Integer(Character.toUpperCase((char) key)));
+		}
+		else {
+			if (key == '>') {
+				pdl0 = 0xff;
+			}
+			else if (key == '<') {
+				pdl0 = 0x00;
+			}
+			else if (key == ' ') {
+				btn0 = 1;
+			}
+		}
 //		System.out.println("Keycode = 0x" + Integer.toHexString(key));
 		return true;
 	}
@@ -294,5 +310,9 @@ public class Console extends Canvas implements Pokeable, Peekable
 	public void paint(Graphics g)
 	{
 		g.drawImage(displayImage, 0, 0, null);
+	}
+
+	public void update(Graphics g) {
+		paint(g);
 	}
 }

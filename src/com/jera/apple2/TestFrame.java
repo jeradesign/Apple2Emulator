@@ -91,8 +91,11 @@ public class TestFrame extends Frame
 	static public void main(String args[]) throws IOException, EmulatorException
 	{
 		com.jera.debug.Console.setupConsole("emu");
-		if (args.length == 0)
-			args = new String[] { "ADVLAND.BIN", "FF59G" };
+		if (args.length == 0) {
+			args = new String[] { "OUTPUT.BIN", "FF59G" };
+//			args = new String[] { "MYSTFUNH.BIN", "FF59G" };
+//			args = new String[] { "INVADERS.BIN", "FF59G" };
+		}
 		(new TestFrame()).show();
 		Emulator.main(args);
 	}

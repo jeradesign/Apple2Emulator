@@ -24,6 +24,7 @@ public class RAM
 		len = dis.readByte() & 0xff;
 		len = len + 256*(dis.readByte() & 0xff);
 
+if (false) {
 		System.out.print("addr = ");
 		HexUtil.printWord(addr);
 		System.out.println();
@@ -31,7 +32,7 @@ public class RAM
 		System.out.print("len  = ");
 		HexUtil.printWord(len);
 		System.out.println();
-
+}
 		dis.readFully(memory, addr, len);
 		for (int j = addr; len>0; j++)
 		{

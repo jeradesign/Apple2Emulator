@@ -28,6 +28,8 @@ if (true) {
     	myRAM.poke(0xfca8, 0x60);
     	for (int i=0xf6; i<0x100; i++)
     		myRAM.poke(i, 0);
+    	for (int i=0x400; i<0x800; i++)
+    		myRAM.poke(i, ' ' + 0x80);
 }
     	if (args.length >= 1)
     		addr = myRAM.bload(args[0]);

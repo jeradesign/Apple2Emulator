@@ -33,12 +33,25 @@ if (false) {
 		HexUtil.printWord(len);
 		System.out.println();
 }
-		dis.readFully(memory, addr, len);
-		for (int j = addr; len>0; j++)
-		{
-			used[j] = true;
-			len--;
+
+		int j = 0;
+		int b = 0;
+		try {
+			for (j = addr; j < addr + len; j++) {
+				b = dis.read();
+				poke(j, b);
+			}
 		}
+		catch (Exception e) {
+			e.printStackTrace();
+			throw new IOException("Error writing byte " + Integer.toHexString(b) + " to location " + Integer.toHexString(j));
+		}
+//		dis.readFully(memory, addr, len);
+//		for (int j = addr; len>0; j++)
+//		{
+//			used[j] = true;
+//			len--;
+//		}
 
 		return addr;
     }
@@ -69,7 +82,7 @@ if (false) {
 		if (addr < 0 || addr > 0xffff)
 			throw new BadAddressException(Integer.toString(addr, 16));
 
-		if (addr >= 0xc000 && addr <= 0xc01f)
+		if ((addr >= 0xc000 && addr <= 0xc01f) || (addr >= 0xc050 && addr <= 0xc05f))
 			return theConsole.peek(addr);
 		else if (addr >= 0xc020 && addr <= 0xcfff)
 			return 0;
@@ -80,7 +93,15 @@ if (false) {
 		}
 		else
 		{
-			throw new UnusedAddressException(addr);
+			if (addr < 256) {
+				System.out.println("Warning: address "
+					+ Integer.toHexString(addr) + " read before written to.");
+				used[addr] = true;	// only warn once.
+				return memory[addr] & 0xff;
+			}
+			else {
+				throw new UnusedAddressException(addr);
+			}
 		}
 	}
 
@@ -103,7 +124,10 @@ if (false) {
 		value &= 0xff;
 		memory[addr] = (byte) (value);
 		used[addr] = true;
-		if (addr >= 0x0400 && addr <= 0x07ff)
+		if ((addr >= 0x0400 && addr <= 0x07ff) ||
+			(addr >= 0x0800 && addr <= 0x0bff) ||
+			(addr >= 0x2000 && addr <= 0x3fff) ||
+			(addr >= 0x4000 && addr <= 0x5fff))
 		{
 			theConsole.poke(addr, value);
 		}
